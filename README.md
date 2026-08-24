@@ -153,6 +153,8 @@ Cookies / storage детальніше будуть у наступній тем
 2. HTML-репорт Playwright (`npm run report`).
 3. Коротко в цьому README (або в `REPORT.md`): які шляхи `GET`/`PUT` спрацювали, як передали токен у UI.
 
+Фактична здача на Azure-стенді: див. [REPORT.md](./REPORT.md).
+
 **Критерії:** GET без браузера; POST логін з `.env`; PUT + перевірка GET; гібрид API+UI; негативний логін; хелпери; телефон відновлено; секретів немає в git; немає `waitForTimeout`; `npm run check` зелений.
 
 ## Корисні ендпоінти зі Swagger

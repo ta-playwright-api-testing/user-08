@@ -1,23 +1,24 @@
 import { type APIRequestContext, type APIResponse } from '@playwright/test';
 import { type City } from '../types/api';
+import { apiUrl } from './config';
 
 export class CitiesApi {
-  constructor(private readonly request: APIRequestContext) {
-    void this.request;
-  }
+  constructor(private readonly request: APIRequestContext) {}
 
   /** GET /api/cities — повернути масив міст. */
   async getAll(): Promise<City[]> {
-    throw new Error('TODO: implement CitiesApi.getAll');
+    const response = await this.getAllRaw();
+    return (await response.json()) as City[];
   }
 
   /** GET /api/city/{id} — одне місто. */
-  async getById(_id: number): Promise<City> {
-    throw new Error('TODO: implement CitiesApi.getById');
+  async getById(id: number): Promise<City> {
+    const response = await this.request.get(apiUrl(`/api/city/${id}`));
+    return (await response.json()) as City;
   }
 
   /** Сирий response, якщо потрібен статус / headers. */
   async getAllRaw(): Promise<APIResponse> {
-    throw new Error('TODO: implement CitiesApi.getAllRaw');
+    return this.request.get(apiUrl('/api/cities'));
   }
 }

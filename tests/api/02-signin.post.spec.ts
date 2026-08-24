@@ -14,22 +14,24 @@ const credentials = {
 };
 
 test.describe('POST /api/signin', () => {
-  test.skip('should sign in and return accessToken', async ({ request }) => {
+  test('should sign in and return accessToken', async ({ request }) => {
     const authApi = new AuthApi(request);
+    const response = await authApi.signInRaw(credentials);
+    const login = await authApi.signIn(credentials);
 
-    // TODO: signIn(credentials)
-    // TODO: статус успіху, є accessToken, id, email
-
-    expect(authApi).toBeDefined();
-    expect(credentials.email).toBeTruthy();
+    expect(response.status()).toBe(200);
+    expect(login.accessToken).toBeTruthy();
+    expect(login.id).toEqual(expect.any(Number));
+    expect(login.email).toBe(credentials.email);
   });
 
-  test.skip('should reject invalid password', async ({ request }) => {
+  test('should reject invalid password', async ({ request }) => {
     const authApi = new AuthApi(request);
+    const response = await authApi.signInRaw({
+      email: credentials.email,
+      password: 'wrong-password',
+    });
 
-    // TODO: signInRaw з невірним паролем
-    // TODO: статус >= 400 (не хардкодьте 401, якщо API віддає 400)
-
-    expect(authApi).toBeDefined();
+    expect(response.status()).toBeGreaterThanOrEqual(400);
   });
 });
